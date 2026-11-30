@@ -4,6 +4,6 @@ require_relative "apiverve_dnspropagation/client"
 
 module APIVerve
   module Dnspropagation
-    VERSION = "1.2.6"
+    VERSION = "1.2.7"
   end
 end
