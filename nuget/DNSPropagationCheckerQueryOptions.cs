@@ -17,7 +17,7 @@ namespace APIVerve.API.DNSPropagationChecker
         public string Domain { get; set; }
 
         /// <summary>
-        /// The DNS record type to check
+        /// The DNS record type to check. SOA answers include the zone serial, the usual way to confirm a zone change has spread
         /// </summary>
         [JsonProperty("type")]
         public string Type { get; set; }

@@ -41,6 +41,15 @@ namespace APIVerve.API.DNSPropagationChecker
         [JsonProperty("propagationComplete")]
         public bool? PropagationComplete { get; set; }
 
+        [JsonProperty("consistentAnswers")]
+        public bool? ConsistentAnswers { get; set; }
+
+        [JsonProperty("authoritativeServer")]
+        public string AuthoritativeServer { get; set; }
+
+        [JsonProperty("authoritativeRecords")]
+        public string[] AuthoritativeRecords { get; set; }
+
         [JsonProperty("serversChecked")]
         public long? ServersChecked { get; set; }
 
@@ -69,13 +78,19 @@ namespace APIVerve.API.DNSPropagationChecker
         public bool? Success { get; set; }
 
         [JsonProperty("records")]
-        public Record?[] Records { get; set; }
+        public string[] Records { get; set; }
 
         [JsonProperty("error")]
         public object Error { get; set; }
 
         [JsonProperty("responseTime")]
         public long? ResponseTime { get; set; }
+
+        [JsonProperty("status")]
+        public Status? Status { get; set; }
+
+        [JsonProperty("matchesAuthoritative")]
+        public bool? MatchesAuthoritative { get; set; }
     }
 
     public partial class Premium
@@ -90,5 +105,5 @@ namespace APIVerve.API.DNSPropagationChecker
         public string[] LockedFields { get; set; }
     }
 
-    public enum Record { The1422508046 };
+    public enum Status { Noerror };
 }
