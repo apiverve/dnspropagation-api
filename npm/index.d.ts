@@ -25,27 +25,32 @@ declare module '@apiverve/dnspropagation' {
 
 
   interface DNSPropagationCheckerData {
-      domain:              null | string;
-      recordType:          null | string;
-      propagationComplete: boolean | null;
-      serversChecked:      number | null;
-      serversResponded:    number | null;
-      uniqueResponses:     number | null;
-      results:             Result[];
+      domain:               null | string;
+      recordType:           null | string;
+      propagationComplete:  boolean | null;
+      consistentAnswers:    boolean | null;
+      authoritativeServer:  null | string;
+      authoritativeRecords: (null | string)[];
+      serversChecked:       number | null;
+      serversResponded:     number | null;
+      uniqueResponses:      number | null;
+      results:              Result[];
   }
   
   interface Result {
-      server:       null | string;
-      location:     null | string;
-      ip:           null | string;
-      success:      boolean | null;
-      records:      (Record | null)[];
-      error:        null;
-      responseTime: number | null;
+      server:               null | string;
+      location:             null | string;
+      ip:                   null | string;
+      success:              boolean | null;
+      records:              (null | string)[];
+      error:                null;
+      responseTime:         number | null;
+      status:               Status | null;
+      matchesAuthoritative: boolean | null;
   }
   
-  enum Record {
-      The1422508046 = "142.250.80.46",
+  enum Status {
+      Noerror = "NOERROR",
   }
 
   export default class dnspropagationWrapper {
