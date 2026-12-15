@@ -59,6 +59,9 @@ class DnspropagationData {
   String? domain;
   String? recordType;
   bool? propagationComplete;
+  bool? consistentAnswers;
+  String? authoritativeServer;
+  List<String>? authoritativeRecords;
   num? serversChecked;
   num? serversResponded;
   num? uniqueResponses;
@@ -68,6 +71,9 @@ class DnspropagationData {
     this.domain,
     this.recordType,
     this.propagationComplete,
+    this.consistentAnswers,
+    this.authoritativeServer,
+    this.authoritativeRecords,
     this.serversChecked,
     this.serversResponded,
     this.uniqueResponses,
@@ -78,6 +84,9 @@ class DnspropagationData {
       domain: json['domain'],
       recordType: json['recordType'],
       propagationComplete: json['propagationComplete'],
+      consistentAnswers: json['consistentAnswers'],
+      authoritativeServer: json['authoritativeServer'],
+      authoritativeRecords: (json['authoritativeRecords'] as List?)?.cast<String>(),
       serversChecked: json['serversChecked'],
       serversResponded: json['serversResponded'],
       uniqueResponses: json['uniqueResponses'],
@@ -93,6 +102,8 @@ class DnspropagationDataResultsItem {
   List<String>? records;
   dynamic error;
   num? responseTime;
+  String? status;
+  bool? matchesAuthoritative;
 
   DnspropagationDataResultsItem({
     this.server,
@@ -102,6 +113,8 @@ class DnspropagationDataResultsItem {
     this.records,
     this.error,
     this.responseTime,
+    this.status,
+    this.matchesAuthoritative,
   });
 
   factory DnspropagationDataResultsItem.fromJson(Map<String, dynamic> json) => DnspropagationDataResultsItem(
@@ -112,6 +125,8 @@ class DnspropagationDataResultsItem {
       records: (json['records'] as List?)?.cast<String>(),
       error: json['error'],
       responseTime: json['responseTime'],
+      status: json['status'],
+      matchesAuthoritative: json['matchesAuthoritative'],
     );
 }
 

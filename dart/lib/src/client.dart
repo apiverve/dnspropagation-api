@@ -50,7 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [domain] (required) - The domain name to check propagation for [format: domain]
-/// * [type] - The DNS record type to check
+/// * [type] - The DNS record type to check. SOA answers include the zone serial, the usual way to confirm a zone change has spread
 class DnspropagationClient {
   final String apiKey;
   final String baseUrl;
